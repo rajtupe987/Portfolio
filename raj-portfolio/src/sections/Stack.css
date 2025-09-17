@@ -1,0 +1,39 @@
+.stack {
+    text-align: center;
+  }
+  
+  .stack h2 {
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+  }
+  
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 25px;
+  }
+  
+  .stack-card {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 30px 20px;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  
+  .stack-card:hover {
+    transform: translateY(-8px);
+    background: #334155;
+  }
+  
+  .stack-card svg {
+    font-size: 3rem;
+    color: #38bdf8;
+    margin-bottom: 10px;
+  }
+  
+  .stack-card p {
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  

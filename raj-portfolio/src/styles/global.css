@@ -1,0 +1,34 @@
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #0f172a; /* dark navy */
+    color: #e2e8f0; /* light text */
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  
+  h1, h2, h3, h4 {
+    color: #38bdf8; /* accent blue */
+  }
+  
+  section {
+    min-height: 100vh;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  /* Responsive utilities */
+  @media (max-width: 768px) {
+    section {
+      padding: 80px 5%;
+    }
+  }
+  
