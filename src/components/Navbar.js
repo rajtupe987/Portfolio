@@ -1,5 +1,14 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import "./Navbar.css";
+
+const navLinks = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "stack", label: "Stack" },
+  { id: "projects", label: "Projects" },
+  { id: "contact", label: "Contact Me" },
+];
 
 const Navbar = () => {
   const [active, setActive] = useState("home");
@@ -13,7 +22,7 @@ const Navbar = () => {
         scrollPos >= sec.offsetTop &&
         scrollPos < sec.offsetTop + sec.offsetHeight
       ) {
-        setActive(sec.getAttribute("id"));
+        setActive(sec.getAttribute("id") || "home");
       }
     });
   };
@@ -24,15 +33,33 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className="navbar">
+    <motion.nav
+      className="navbar"
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <ul>
-        <li className={active === "home" ? "active" : ""}><a href="#home">Home</a></li>
-        <li className={active === "about" ? "active" : ""}><a href="#about">About</a></li>
-        <li className={active === "stack" ? "active" : ""}><a href="#stack">Stack</a></li>
-        <li className={active === "projects" ? "active" : ""}><a href="#projects">Projects</a></li>
-        <li className={active === "contact" ? "active" : ""}><a href="#contact">Contact Me</a></li>
+        {navLinks.map((link, i) => (
+          <motion.li
+            key={link.id}
+            className={active === link.id ? "active" : ""}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.3 }}
+          >
+            <a href={`#${link.id}`}>{link.label}</a>
+            {active === link.id && (
+              <motion.div
+                layoutId="underline"
+                className="underline"
+                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              />
+            )}
+          </motion.li>
+        ))}
       </ul>
-    </nav>
+    </motion.nav>
   );
 };
 
